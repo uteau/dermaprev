@@ -27,8 +27,8 @@ export function ChatHeader({
 }: {
   title: string;
   subtitle: string;
-  image?: string;
-  risk?: Risk;
+  image?: string | undefined;
+  risk?: Risk | undefined;
 }) {
   return (
     <header className="flex items-center gap-3 border-b bg-background/85 px-3 py-3 backdrop-blur md:px-6">
@@ -73,9 +73,9 @@ export function ChatThread({
 }: {
   messages: Message[];
   typing?: boolean;
-  typingLabel?: string;
+  typingLabel?: string | undefined;
   scanningId?: string | null;
-  onAnswer?: (messageId: string, option: string) => void;
+  onAnswer?: ((messageId: string, option: string) => void) | undefined;
   totalQuestions?: number;
   children?: ReactNode;
 }) {
@@ -149,8 +149,8 @@ function MessageItem({
 }: {
   m: Message;
   scanning?: boolean;
-  onAnswer?: (id: string, o: string) => void;
-  qLabel?: string;
+  onAnswer?: ((id: string, o: string) => void) | undefined;
+  qLabel?: string | undefined;
 }) {
   if (m.kind === "photo") {
     return (
@@ -242,7 +242,7 @@ function MessageItem({
   );
 }
 
-function Typing({ label }: { label?: string }) {
+function Typing({ label }: { label?: string | undefined }) {
   return (
     <AssistantRow>
       <div className="inline-flex items-center gap-2 rounded-2xl rounded-bl-md border bg-card px-4 py-3 shadow-soft">
