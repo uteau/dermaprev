@@ -348,10 +348,10 @@ export function ResultCard({ result, image }: { result: DiagnosisResult; image: 
         </div>
 
         <div className="flex flex-col gap-2 sm:flex-row">
-          <Button className="flex-1">
+          <Button className="w-full sm:flex-1">
             <Stethoscope /> Buscar dermatólogo
           </Button>
-          <Button variant="outline" className="flex-1">
+          <Button variant="outline" className="w-full sm:flex-1">
             <Download /> Descargar informe
           </Button>
         </div>
