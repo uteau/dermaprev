@@ -163,10 +163,10 @@ export const CHATS: Chat[] = [
     messages: [
       { id: "m1", role: "user", kind: "photo", image: lesion2, caption: "Me lo vio mi pareja, creo que antes era más pequeño.", time: "10:31" },
       { id: "m2", role: "assistant", kind: "text", text: "Gracias. La imagen tiene buena nitidez y luz. Para afinar el análisis, te haré unas preguntas breves.", time: "10:31" },
-      { id: "m3", role: "assistant", kind: "question", ...QUESTIONS[0], answer: "Tronco / espalda", time: "10:32" },
-      { id: "m4", role: "assistant", kind: "question", ...QUESTIONS[1], answer: "1 a 12 meses", time: "10:33" },
-      { id: "m5", role: "assistant", kind: "question", ...QUESTIONS[2], answer: "Sí", time: "10:34" },
-      { id: "m6", role: "assistant", kind: "question", ...QUESTIONS[3], answer: "Picor", time: "10:35" },
+      { id: "m3", role: "assistant", kind: "question", ...question(0), answer: "Tronco / espalda", time: "10:32" },
+      { id: "m4", role: "assistant", kind: "question", ...question(1), answer: "1 a 12 meses", time: "10:33" },
+      { id: "m5", role: "assistant", kind: "question", ...question(2), answer: "Sí", time: "10:34" },
+      { id: "m6", role: "assistant", kind: "question", ...question(3), answer: "Picor", time: "10:35" },
       { id: "m7", role: "assistant", kind: "result", image: lesion2, result: buildResult(["Tronco / espalda", "1 a 12 meses", "Sí", "Picor"]), time: "10:36" },
       { id: "m8", role: "user", kind: "text", text: "¿Es urgente? ¿Debo ir a urgencias?", time: "10:40" },
       { id: "m9", role: "assistant", kind: "text", text: "No es una urgencia médica, pero sí conviene no postergarlo. Te recomiendo agendar con dermatología en 7 a 14 días. Si sangra de forma espontánea o crece rápido, adelanta la consulta.", time: "10:42" },
@@ -185,10 +185,10 @@ export const CHATS: Chat[] = [
     messages: [
       { id: "n1", role: "user", kind: "photo", image: lesion3, caption: "Tiene un brillo raro y no se cura.", time: "18:02" },
       { id: "n2", role: "assistant", kind: "text", text: "Recibido. Veo una lesión rosada con superficie brillante. Te haré algunas preguntas.", time: "18:02" },
-      { id: "n3", role: "assistant", kind: "question", ...QUESTIONS[0], answer: "Cara o cuello", time: "18:03" },
-      { id: "n4", role: "assistant", kind: "question", ...QUESTIONS[1], answer: "Más de 1 año", time: "18:03" },
-      { id: "n5", role: "assistant", kind: "question", ...QUESTIONS[2], answer: "No estoy seguro", time: "18:04" },
-      { id: "n6", role: "assistant", kind: "question", ...QUESTIONS[3], answer: "Sangrado", time: "18:04" },
+      { id: "n3", role: "assistant", kind: "question", ...question(0), answer: "Cara o cuello", time: "18:03" },
+      { id: "n4", role: "assistant", kind: "question", ...question(1), answer: "Más de 1 año", time: "18:03" },
+      { id: "n5", role: "assistant", kind: "question", ...question(2), answer: "No estoy seguro", time: "18:04" },
+      { id: "n6", role: "assistant", kind: "question", ...question(3), answer: "Sangrado", time: "18:04" },
       { id: "n7", role: "assistant", kind: "result", image: lesion3, result: buildResult(["Cara o cuello", "Más de 1 año", "No estoy seguro", "Sangrado"]), time: "18:05" },
       { id: "n8", role: "assistant", kind: "text", text: "Te recordaré tomar una nueva foto en 2 semanas.", time: "18:06" },
     ],
@@ -205,10 +205,10 @@ export const CHATS: Chat[] = [
     lastMessage: "Todo se ve estable. Próximo control: 12 de enero.",
     messages: [
       { id: "a1", role: "user", kind: "photo", image: lesion1, caption: "Control trimestral del lunar del brazo.", time: "09:15" },
-      { id: "a2", role: "assistant", kind: "question", ...QUESTIONS[0], answer: "Brazos o manos", time: "09:15" },
-      { id: "a3", role: "assistant", kind: "question", ...QUESTIONS[1], answer: "Desde siempre", time: "09:16" },
-      { id: "a4", role: "assistant", kind: "question", ...QUESTIONS[2], answer: "No", time: "09:16" },
-      { id: "a5", role: "assistant", kind: "question", ...QUESTIONS[3], answer: "Ninguno", time: "09:17" },
+      { id: "a2", role: "assistant", kind: "question", ...question(0), answer: "Brazos o manos", time: "09:15" },
+      { id: "a3", role: "assistant", kind: "question", ...question(1), answer: "Desde siempre", time: "09:16" },
+      { id: "a4", role: "assistant", kind: "question", ...question(2), answer: "No", time: "09:16" },
+      { id: "a5", role: "assistant", kind: "question", ...question(3), answer: "Ninguno", time: "09:17" },
       { id: "a6", role: "assistant", kind: "result", image: lesion1, result: buildResult(["Brazos o manos", "Desde siempre", "No", "Ninguno"]), time: "09:17" },
       { id: "a7", role: "assistant", kind: "text", text: "Todo se ve estable. Próximo control: 12 de enero.", time: "09:18" },
     ],
@@ -225,7 +225,7 @@ export const CHATS: Chat[] = [
     lastMessage: "Consulta cerrada. Se creó un seguimiento.",
     messages: [
       { id: "j1", role: "user", kind: "photo", image: lesion1, time: "20:40" },
-      { id: "j2", role: "assistant", kind: "question", ...QUESTIONS[2], answer: "No", time: "20:41" },
+      { id: "j2", role: "assistant", kind: "question", ...question(2), answer: "No", time: "20:41" },
       { id: "j3", role: "assistant", kind: "result", image: lesion1, result: buildResult(["Brazos o manos", "Desde siempre", "No", "Ninguno"]), time: "20:42" },
       { id: "j4", role: "assistant", kind: "text", text: "Consulta cerrada. Se creó un seguimiento.", time: "20:43" },
     ],
@@ -234,4 +234,10 @@ export const CHATS: Chat[] = [
 
 export function getChat(id: string) {
   return CHATS.find((c) => c.id === id);
+}
+
+export function question(i: number) {
+  const q = QUESTIONS[i];
+  if (!q) throw new Error(`Pregunta ${i} no existe`);
+  return q;
 }

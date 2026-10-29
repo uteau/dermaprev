@@ -3,7 +3,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Camera, Focus, ImagePlus, Ruler, Sparkles, Sun, Ban } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ChatHeader, ChatThread, Composer } from "@/components/dermaprev/ChatThread";
-import { buildResult, QUESTIONS, SAMPLE_IMAGE, type Message, type Risk } from "@/lib/dermaprev-data";
+import { buildResult, question, QUESTIONS, SAMPLE_IMAGE, type Message, type Risk } from "@/lib/dermaprev-data";
 import { nowTime } from "@/lib/time";
 
 export const Route = createFileRoute("/chats/nuevo")({
@@ -39,7 +39,7 @@ function NewChat() {
   const push = (m: Message) => setMessages((prev) => [...prev, m]);
 
   const askQuestion = (i: number) => {
-    const q = QUESTIONS[i];
+    const q = question(i);
     push({ id: `q${i}`, role: "assistant", kind: "question", ...q, time: nowTime() });
   };
 
