@@ -8,3 +8,7 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+## Project rules
+- DermaPrev is a frontend-only clickable prototype: all chats, questions and results come from `src/lib/dermaprev-data.ts` (no backend yet) so the mockups stay self-contained.
+- `/chats` is a layout route: on mobile it shows either the list (`/chats`) or a full chat; on desktop the list is a sidebar next to the chat — keep both form factors in the same routes.

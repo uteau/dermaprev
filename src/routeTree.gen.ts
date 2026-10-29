@@ -15,6 +15,7 @@ import { Route as RecuperarRouteImport } from './routes/recuperar'
 import { Route as RegistroRouteImport } from './routes/registro'
 import { Route as ChatsIndexRouteImport } from './routes/chats.index'
 import { Route as ChatsChatIdRouteImport } from './routes/chats.$chatId'
+import { Route as ChatsNuevoRouteImport } from './routes/chats.nuevo'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -46,6 +47,11 @@ const ChatsChatIdRoute = ChatsChatIdRouteImport.update({
   path: '/$chatId',
   getParentRoute: () => ChatsRoute,
 } as any)
+const ChatsNuevoRoute = ChatsNuevoRouteImport.update({
+  id: '/nuevo',
+  path: '/nuevo',
+  getParentRoute: () => ChatsRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -53,6 +59,7 @@ export interface FileRoutesByFullPath {
   '/recuperar': typeof RecuperarRoute
   '/registro': typeof RegistroRoute
   '/chats/$chatId': typeof ChatsChatIdRoute
+  '/chats/nuevo': typeof ChatsNuevoRoute
   '/chats/': typeof ChatsIndexRoute
 }
 export interface FileRoutesByTo {
@@ -60,6 +67,7 @@ export interface FileRoutesByTo {
   '/recuperar': typeof RecuperarRoute
   '/registro': typeof RegistroRoute
   '/chats/$chatId': typeof ChatsChatIdRoute
+  '/chats/nuevo': typeof ChatsNuevoRoute
   '/chats': typeof ChatsIndexRoute
 }
 export interface FileRoutesById {
@@ -69,14 +77,27 @@ export interface FileRoutesById {
   '/recuperar': typeof RecuperarRoute
   '/registro': typeof RegistroRoute
   '/chats/$chatId': typeof ChatsChatIdRoute
+  '/chats/nuevo': typeof ChatsNuevoRoute
   '/chats/': typeof ChatsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    '/' | '/chats' | '/recuperar' | '/registro' | '/chats/$chatId' | '/chats/'
+    | '/'
+    | '/chats'
+    | '/recuperar'
+    | '/registro'
+    | '/chats/$chatId'
+    | '/chats/nuevo'
+    | '/chats/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/recuperar' | '/registro' | '/chats/$chatId' | '/chats'
+  to:
+    | '/'
+    | '/recuperar'
+    | '/registro'
+    | '/chats/$chatId'
+    | '/chats/nuevo'
+    | '/chats'
   id:
     | '__root__'
     | '/'
@@ -84,6 +105,7 @@ export interface FileRouteTypes {
     | '/recuperar'
     | '/registro'
     | '/chats/$chatId'
+    | '/chats/nuevo'
     | '/chats/'
   fileRoutesById: FileRoutesById
 }
@@ -138,16 +160,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ChatsChatIdRouteImport
       parentRoute: typeof ChatsRoute
     }
+    '/chats/nuevo': {
+      id: '/chats/nuevo'
+      path: '/nuevo'
+      fullPath: '/chats/nuevo'
+      preLoaderRoute: typeof ChatsNuevoRouteImport
+      parentRoute: typeof ChatsRoute
+    }
   }
 }
 
 interface ChatsRouteChildren {
   ChatsChatIdRoute: typeof ChatsChatIdRoute
+  ChatsNuevoRoute: typeof ChatsNuevoRoute
   ChatsIndexRoute: typeof ChatsIndexRoute
 }
 
 const ChatsRouteChildren: ChatsRouteChildren = {
   ChatsChatIdRoute: ChatsChatIdRoute,
+  ChatsNuevoRoute: ChatsNuevoRoute,
   ChatsIndexRoute: ChatsIndexRoute,
 }
 
