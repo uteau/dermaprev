@@ -1,14 +1,16 @@
-# Welcome to your Lovable project
+# DermaPrev Skin Guide
+
+Diseña los mockups de DermaPrev, una aplicación para diagnóstico de posibles tipos de cáncer de piel a partir de una foto. La aplicación debe tener un flujo de inicio de sesión, una vista principal con lista de chats (nuevos o antiguos) y una vista de chat completa con historial de la conversación. Incluye versiones tanto para web como para móvil. Las pantallas deben ser limpias, intuitivas y centradas en la interacción con la foto y las preguntas del diagnóstico.
 
 This project was built with [Lovable](https://lovable.dev).
 
 ## Build with Lovable
 
-Open your project in the [Lovable editor](https://lovable.dev) and keep building.
+Continue developing this project in the [Lovable editor](https://lovable.dev/projects/622e8742-2c3c-4661-b31f-4cbab81ed5c7).
 
 - **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: connect the project to GitHub and every change made in Lovable is committed straight to your repository.
-- **Full ownership**: this code is yours. Push to your repository and your changes sync back into Lovable, ready for your next prompt.
+- **Stay in sync**: every change made in Lovable is committed straight to this repository.
+- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
 
 ## Development
 
@@ -20,10 +22,3 @@ cd <repository-name>
 npm i
 npm run dev
 ```
-
-## Built with
-
-- TanStack Start
-- TypeScript
-- React
-- Tailwind CSS
