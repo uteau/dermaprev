@@ -1,5 +1,8 @@
 import { useMemo, useState } from "react";
-import { Link } from "@tanstack/react-router";
+import { Link, useNavigate } from "@tanstack/react-router";
+import { useQueryClient } from "@tanstack/react-query";
+import { supabase } from "@/integrations/supabase/client";
+import { useAuthUser } from "@/hooks/use-auth";
 import { Bell, Camera, ChevronRight, LogOut, Search, CalendarClock } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { CHATS, type ChatStatus } from "@/lib/dermaprev-data";
@@ -16,6 +19,17 @@ const FILTERS: { id: "todas" | ChatStatus; label: string }[] = [
 export function ChatList() {
   const [filter, setFilter] = useState<(typeof FILTERS)[number]["id"]>("todas");
   const [q, setQ] = useState("");
+  const { name } = useAuthUser();
+  const navigate = useNavigate();
+  const queryClient = useQueryClient();
+  const firstName = name.split(" ")[0];
+  const initials = name.split(" ").filter(Boolean).slice(0, 2).map((w) => w[0]?.toUpperCase()).join("");
+  const signOut = async () => {
+    await queryClient.cancelQueries();
+    queryClient.clear();
+    await supabase.auth.signOut();
+    navigate({ to: "/", replace: true });
+  };
 
   const chats = useMemo(
     () =>
@@ -40,19 +54,20 @@ export function ChatList() {
             <Bell className="size-5" />
             <span className="absolute right-2 top-2 size-2 rounded-full bg-risk-high ring-2 ring-sidebar" />
           </button>
-          <Link
-            to="/"
+          <button
+            type="button"
+            onClick={signOut}
             aria-label="Cerrar sesión"
             className="flex size-9 items-center justify-center rounded-full bg-accent text-sm font-semibold text-accent-foreground"
             title="Cerrar sesión"
           >
-            CR
-          </Link>
+            {initials || <LogOut className="size-4" />}
+          </button>
         </div>
       </div>
 
       <div className="flex-1 overflow-y-auto scrollbar-thin px-5 pb-6">
-        <p className="mt-3 font-display text-3xl leading-tight md:hidden">Hola, Camila</p>
+        <p className="mt-3 font-display text-3xl leading-tight md:hidden">Hola{firstName ? `, ${firstName}` : ""}</p>
         <p className="text-sm text-muted-foreground md:hidden">¿Qué quieres revisar hoy?</p>
 
         {/* Nueva consulta */}
@@ -120,12 +135,13 @@ export function ChatList() {
       </div>
 
       <div className="hidden border-t px-5 py-3 md:block">
-        <Link
-          to="/"
+        <button
+          type="button"
+          onClick={signOut}
           className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground"
         >
           <LogOut className="size-4" /> Cerrar sesión
-        </Link>
+        </button>
       </div>
     </div>
   );

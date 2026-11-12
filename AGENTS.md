@@ -10,5 +10,5 @@
 <!-- LOVABLE:END -->
 
 ## Project rules
-- DermaPrev is a frontend-only clickable prototype: all chats, questions and results come from `src/lib/dermaprev-data.ts` (no backend yet) so the mockups stay self-contained.
+- Accounts use Lovable Cloud auth (email/password, Google, Apple); `/chats` is gated client-side in its `beforeLoad` (ssr: false) because the session lives in the browser. Chats, questions and results still come from `src/lib/dermaprev-data.ts` until they get real storage.
 - `/chats` is a layout route: on mobile it shows either the list (`/chats`) or a full chat; on desktop the list is a sidebar next to the chat — keep both form factors in the same routes.

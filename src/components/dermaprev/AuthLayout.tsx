@@ -1,5 +1,7 @@
 import type { ReactNode } from "react";
 import { ShieldCheck } from "lucide-react";
+import { toast } from "sonner";
+import { lovable } from "@/integrations/lovable/index";
 import heroImg from "@/assets/login-hero.jpg";
 import { Logo } from "./Logo";
 
@@ -53,10 +55,18 @@ export function AuthLayout({
 }
 
 export function SocialButtons() {
+  const go = async (provider: "google" | "apple") => {
+    const result = await lovable.auth.signInWithOAuth(provider, {
+      redirect_uri: window.location.origin,
+    });
+    if (result.error) toast.error("No pudimos conectar con tu cuenta. Inténtalo de nuevo.");
+    else if (!result.redirected) window.location.assign("/chats");
+  };
   return (
     <div className="grid grid-cols-2 gap-3">
       <button
         type="button"
+        onClick={() => go("google")}
         className="flex h-11 items-center justify-center gap-2 rounded-xl border border-input bg-card text-sm font-medium transition-colors hover:bg-secondary"
       >
         <svg viewBox="0 0 24 24" className="size-4" aria-hidden>
@@ -69,6 +79,7 @@ export function SocialButtons() {
       </button>
       <button
         type="button"
+        onClick={() => go("apple")}
         className="flex h-11 items-center justify-center gap-2 rounded-xl border border-input bg-card text-sm font-medium transition-colors hover:bg-secondary"
       >
         <svg viewBox="0 0 24 24" className="size-4" aria-hidden>

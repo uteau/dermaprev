@@ -2,6 +2,7 @@ import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowLeft, MailCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { supabase } from "@/integrations/supabase/client";
 import { AuthLayout, Field, inputClass } from "@/components/dermaprev/AuthLayout";
 
 export const Route = createFileRoute("/recuperar")({
@@ -20,6 +21,11 @@ export const Route = createFileRoute("/recuperar")({
 
 function RecoverPage() {
   const [sent, setSent] = useState(false);
+  const [email, setEmail] = useState("");
+  const send = () =>
+    supabase.auth.resetPasswordForEmail(email, {
+      redirectTo: `${window.location.origin}/nueva-contrasena`,
+    });
   return (
     <AuthLayout
       title={sent ? "Revisa tu correo" : "Recupera tu acceso"}
@@ -40,23 +46,23 @@ function RecoverPage() {
             <MailCheck className="size-6" />
           </span>
           <p className="mt-4 text-sm text-muted-foreground">
-            Enviado a <span className="font-semibold text-foreground">camila.rojas@correo.cl</span>.
-            El enlace vence en 30 minutos.
+            Enviado a <span className="font-semibold text-foreground">{email}</span>.
           </p>
-          <Button variant="outline" className="mt-6" onClick={() => setSent(false)}>
+          <Button variant="outline" className="mt-6" onClick={() => send()}>
             Reenviar correo
           </Button>
         </div>
       ) : (
         <form
           className="space-y-4"
-          onSubmit={(e) => {
+          onSubmit={async (e) => {
             e.preventDefault();
+            await send();
             setSent(true);
           }}
         >
           <Field label="Correo electrónico">
-            <input type="email" className={inputClass} placeholder="tu@correo.com" />
+            <input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} className={inputClass} placeholder="tu@correo.com" />
           </Field>
           <Button type="submit" variant="hero" size="xl" className="w-full">
             Enviar enlace

@@ -1,4 +1,6 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { supabase } from "@/integrations/supabase/client";
+import { authErrorMessage } from "@/hooks/use-auth";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { Eye, EyeOff, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -33,6 +35,15 @@ export const Route = createFileRoute("/")({
 function LoginPage() {
   const navigate = useNavigate();
   const [show, setShow] = useState(false);
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
+  useEffect(() => {
+    supabase.auth.getUser().then(({ data }) => {
+      if (data.user) navigate({ to: "/chats", replace: true });
+    });
+  }, [navigate]);
 
   return (
     <AuthLayout
@@ -49,15 +60,23 @@ function LoginPage() {
     >
       <form
         className="space-y-4"
-        onSubmit={(e) => {
+        onSubmit={async (e) => {
           e.preventDefault();
+          setError("");
+          setLoading(true);
+          const { error } = await supabase.auth.signInWithPassword({ email, password });
+          setLoading(false);
+          if (error) return setError(authErrorMessage(error.message));
           navigate({ to: "/chats" });
         }}
       >
         <Field label="Correo electrónico">
           <input
             type="email"
-            defaultValue="camila.rojas@correo.cl"
+            required
+            autoComplete="email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
             className={inputClass}
             placeholder="tu@correo.com"
           />
@@ -73,7 +92,10 @@ function LoginPage() {
           <div className="relative">
             <input
               type={show ? "text" : "password"}
-              defaultValue="contraseña"
+              required
+              autoComplete="current-password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
               className={inputClass + " pr-12"}
             />
             <button
@@ -86,8 +108,9 @@ function LoginPage() {
             </button>
           </div>
         </Field>
-        <Button type="submit" variant="hero" size="xl" className="w-full">
-          Iniciar sesión <ArrowRight />
+        {error && <p role="alert" className="text-sm font-medium text-destructive">{error}</p>}
+        <Button type="submit" variant="hero" size="xl" className="w-full" disabled={loading}>
+          {loading ? "Entrando…" : "Iniciar sesión"} <ArrowRight />
         </Button>
       </form>
       <Divider label="o continúa con" />
