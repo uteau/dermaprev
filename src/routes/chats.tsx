@@ -1,13 +1,13 @@
 import { createFileRoute, Outlet, redirect, useLocation } from "@tanstack/react-router";
-import { supabase } from "@/integrations/supabase/client";
+import { meQuery } from "@/hooks/use-auth";
 import { cn } from "@/lib/utils";
 import { ChatList } from "@/components/dermaprev/ChatList";
 
 export const Route = createFileRoute("/chats")({
   ssr: false,
-  beforeLoad: async () => {
-    const { data } = await supabase.auth.getUser();
-    if (!data.user) throw redirect({ to: "/" });
+  beforeLoad: async ({ context }) => {
+    const user = await context.queryClient.fetchQuery(meQuery);
+    if (!user) throw redirect({ to: "/" });
   },
   component: ChatsLayout,
 });

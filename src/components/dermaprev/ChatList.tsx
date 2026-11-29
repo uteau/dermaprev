@@ -1,9 +1,9 @@
 import { useMemo, useState } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useQueryClient } from "@tanstack/react-query";
-import { supabase } from "@/integrations/supabase/client";
+import { api } from "@/lib/api";
 import { useAuthUser } from "@/hooks/use-auth";
-import { Bell, Camera, ChevronRight, LogOut, Search, CalendarClock } from "lucide-react";
+import { Bell, Camera, ChevronRight, LogOut, Search, CalendarClock, UserRound } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { CHATS, type ChatStatus } from "@/lib/dermaprev-data";
 import { Logo } from "./Logo";
@@ -23,11 +23,20 @@ export function ChatList() {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
   const firstName = name.split(" ")[0];
-  const initials = name.split(" ").filter(Boolean).slice(0, 2).map((w) => w[0]?.toUpperCase()).join("");
+  const initials = name
+    .split(" ")
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((w) => w[0]?.toUpperCase())
+    .join("");
   const signOut = async () => {
     await queryClient.cancelQueries();
+    try {
+      await api.logout();
+    } catch {
+      // sin conexión: igual se olvida la sesión en el navegador
+    }
     queryClient.clear();
-    await supabase.auth.signOut();
     navigate({ to: "/", replace: true });
   };
 
@@ -54,20 +63,21 @@ export function ChatList() {
             <Bell className="size-5" />
             <span className="absolute right-2 top-2 size-2 rounded-full bg-risk-high ring-2 ring-sidebar" />
           </button>
-          <button
-            type="button"
-            onClick={signOut}
-            aria-label="Cerrar sesión"
+          <Link
+            to="/perfil"
+            aria-label="Mi perfil"
+            title="Mi perfil"
             className="flex size-9 items-center justify-center rounded-full bg-accent text-sm font-semibold text-accent-foreground"
-            title="Cerrar sesión"
           >
-            {initials || <LogOut className="size-4" />}
-          </button>
+            {initials || <UserRound className="size-4" />}
+          </Link>
         </div>
       </div>
 
       <div className="flex-1 overflow-y-auto scrollbar-thin px-5 pb-6">
-        <p className="mt-3 font-display text-3xl leading-tight md:hidden">Hola{firstName ? `, ${firstName}` : ""}</p>
+        <p className="mt-3 font-display text-3xl leading-tight md:hidden">
+          Hola{firstName ? `, ${firstName}` : ""}
+        </p>
         <p className="text-sm text-muted-foreground md:hidden">¿Qué quieres revisar hoy?</p>
 
         {/* Nueva consulta */}
@@ -134,7 +144,13 @@ export function ChatList() {
         </div>
       </div>
 
-      <div className="hidden border-t px-5 py-3 md:block">
+      <div className="flex items-center justify-between border-t px-5 py-3">
+        <Link
+          to="/perfil"
+          className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground"
+        >
+          <UserRound className="size-4" /> Mi perfil
+        </Link>
         <button
           type="button"
           onClick={signOut}
