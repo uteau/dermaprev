@@ -1,8 +1,10 @@
+import io
 from pathlib import Path
 
 import pytest
 from alembic.config import Config
 from fastapi.testclient import TestClient
+from PIL import Image
 
 from app.config import Settings
 from app.db import Base
@@ -44,3 +46,14 @@ def client(settings):
 def logged_client(client):
     assert register(client).status_code == 201
     return client
+
+
+def upload(client, data: bytes, filename: str = "foto.jpg", content_type: str = "image/jpeg"):
+    return client.post("/api/analyses", files={"image": (filename, data, content_type)})
+
+
+@pytest.fixture
+def jpeg() -> bytes:
+    buf = io.BytesIO()
+    Image.new("RGB", (512, 512), (120, 80, 60)).save(buf, "JPEG")
+    return buf.getvalue()

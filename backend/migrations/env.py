@@ -18,6 +18,7 @@ if config.config_file_name is not None:
 from app.config import Settings  # noqa: E402
 from app.db import Base, make_engine  # noqa: E402
 import app.auth.models  # noqa: E402,F401  registra las tablas
+import app.history.models  # noqa: E402,F401
 
 if not config.get_main_option("sqlalchemy.url"):
     config.set_main_option("sqlalchemy.url", Settings.from_env().database_url)
