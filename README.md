@@ -68,13 +68,6 @@ El backend la carga al arrancar y al migrar.
 | `DERMAPREV_CONFIDENCE_MIN` | `0.70` | Confianza mínima para el nivel bajo |
 | `DERMAPREV_UNCERTAINTY_MAX` | sin definir | Incertidumbre máxima para el nivel bajo, si el modelo la entrega |
 
-Una variable definida en la terminal tiene prioridad sobre `.env`. Usa `export`
-para que valga en la migración y en el servidor:
-
-```bash
-export DERMAPREV_CONFIDENCE_MIN=0.80
-```
-
 ## Cambiar de clasificador
 
 1. Escribe una clase que cumpla el
