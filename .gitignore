@@ -30,3 +30,11 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# DermaPrev backend
+.env
+backend/data/
+backend/weights/
+.venv
+__pycache__
+.pytest_cache

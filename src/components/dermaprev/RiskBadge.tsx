@@ -1,49 +1,49 @@
+import { OctagonAlert, ShieldCheck, TriangleAlert, type LucideIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { RISK_LABEL, type Risk } from "@/lib/dermaprev-data";
+import type { Level } from "@/lib/api";
 
-const styles: Record<Risk, string> = {
-  bajo: "bg-risk-low-soft text-risk-low",
-  moderado: "bg-risk-mid-soft text-risk-mid",
-  alto: "bg-risk-high-soft text-risk-high",
+export const LEVEL_LABEL: Record<Level, string> = {
+  bajo: "Riesgo bajo",
+  medio: "Riesgo medio",
+  alto: "Riesgo alto",
 };
 
-const dot: Record<Risk, string> = {
+export const LEVEL_ICON: Record<Level, LucideIcon> = {
+  bajo: ShieldCheck,
+  medio: TriangleAlert,
+  alto: OctagonAlert,
+};
+
+export const riskBar: Record<Level, string> = {
   bajo: "bg-risk-low",
-  moderado: "bg-risk-mid",
+  medio: "bg-risk-mid",
   alto: "bg-risk-high",
 };
+export const riskSoft: Record<Level, string> = {
+  bajo: "bg-risk-low-soft",
+  medio: "bg-risk-mid-soft",
+  alto: "bg-risk-high-soft",
+};
+export const riskText: Record<Level, string> = {
+  bajo: "text-risk-low",
+  medio: "text-risk-mid",
+  alto: "text-risk-high",
+};
 
-export function RiskBadge({
-  risk,
-  short,
-  className,
-}: {
-  risk: Risk;
-  short?: boolean;
-  className?: string;
-}) {
+/** Nivel con ícono y texto, para no depender solo del color. */
+export function RiskBadge({ level, className }: { level: Level; className?: string }) {
+  const Icon = LEVEL_ICON[level];
   return (
     <span
       className={cn(
         "inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-semibold",
-        styles[risk],
+        riskSoft[level],
+        riskText[level],
         className,
       )}
     >
-      <span className={cn("size-1.5 rounded-full", dot[risk])} />
-      {short ? risk.charAt(0).toUpperCase() + risk.slice(1) : RISK_LABEL[risk]}
+      <Icon className="size-3.5" aria-hidden />
+      {LEVEL_LABEL[level]}
     </span>
   );
 }
-
-export const riskBar: Record<Risk, string> = dot;
-export const riskSoft: Record<Risk, string> = {
-  bajo: "bg-risk-low-soft",
-  moderado: "bg-risk-mid-soft",
-  alto: "bg-risk-high-soft",
-};
-export const riskText: Record<Risk, string> = {
-  bajo: "text-risk-low",
-  moderado: "text-risk-mid",
-  alto: "text-risk-high",
-};

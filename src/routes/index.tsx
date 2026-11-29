@@ -1,16 +1,11 @@
 import { useEffect, useState } from "react";
-import { supabase } from "@/integrations/supabase/client";
-import { authErrorMessage } from "@/hooks/use-auth";
+import { useQueryClient } from "@tanstack/react-query";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { api } from "@/lib/api";
+import { meQuery, useAuthUser } from "@/hooks/use-auth";
 import { Eye, EyeOff, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import {
-  AuthLayout,
-  Divider,
-  Field,
-  SocialButtons,
-  inputClass,
-} from "@/components/dermaprev/AuthLayout";
+import { AuthLayout, Field, inputClass } from "@/components/dermaprev/AuthLayout";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -34,16 +29,16 @@ export const Route = createFileRoute("/")({
 
 function LoginPage() {
   const navigate = useNavigate();
+  const queryClient = useQueryClient();
+  const { user } = useAuthUser();
   const [show, setShow] = useState(false);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   useEffect(() => {
-    supabase.auth.getUser().then(({ data }) => {
-      if (data.user) navigate({ to: "/chats", replace: true });
-    });
-  }, [navigate]);
+    if (user) navigate({ to: "/chats", replace: true });
+  }, [user, navigate]);
 
   return (
     <AuthLayout
@@ -64,10 +59,15 @@ function LoginPage() {
           e.preventDefault();
           setError("");
           setLoading(true);
-          const { error } = await supabase.auth.signInWithPassword({ email, password });
-          setLoading(false);
-          if (error) return setError(authErrorMessage(error.message));
-          navigate({ to: "/chats" });
+          try {
+            const me = await api.login(email, password);
+            queryClient.setQueryData(meQuery.queryKey, me);
+            navigate({ to: "/chats" });
+          } catch (err) {
+            setError(err instanceof Error ? err.message : "Algo salió mal. Inténtalo de nuevo.");
+          } finally {
+            setLoading(false);
+          }
         }}
       >
         <Field label="Correo electrónico">
@@ -81,14 +81,7 @@ function LoginPage() {
             placeholder="tu@correo.com"
           />
         </Field>
-        <Field
-          label="Contraseña"
-          aside={
-            <Link to="/recuperar" className="text-xs font-medium text-primary hover:underline">
-              ¿La olvidaste?
-            </Link>
-          }
-        >
+        <Field label="Contraseña">
           <div className="relative">
             <input
               type={show ? "text" : "password"}
@@ -108,13 +101,15 @@ function LoginPage() {
             </button>
           </div>
         </Field>
-        {error && <p role="alert" className="text-sm font-medium text-destructive">{error}</p>}
+        {error && (
+          <p role="alert" className="text-sm font-medium text-destructive">
+            {error}
+          </p>
+        )}
         <Button type="submit" variant="hero" size="xl" className="w-full" disabled={loading}>
           {loading ? "Entrando…" : "Iniciar sesión"} <ArrowRight />
         </Button>
       </form>
-      <Divider label="o continúa con" />
-      <SocialButtons />
       <p className="mt-6 text-center text-xs leading-relaxed text-muted-foreground">
         DermaPrev ofrece orientación preliminar y no reemplaza la evaluación de un dermatólogo.
       </p>
