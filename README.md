@@ -30,6 +30,7 @@ Las fotos se analizan en memoria y **no se guardan**.
 Desde la raíz del repositorio, en una terminal, el backend:
 
 ```bash
+cp .env.example .env
 cd backend && uv sync && uv run alembic upgrade head && uv run uvicorn app.main:create_app --factory --port 8000
 ```
 
@@ -56,8 +57,9 @@ Abre <http://localhost:8080>. Para detener cada proceso, pulsa `Ctrl+C`.
 
 ## Variables de entorno
 
-Todas son del backend y tienen un valor por defecto. Se leen del entorno de la
-terminal (no se carga ningún archivo `.env`).
+Todas son del backend y tienen un valor por defecto. Para cambiarlas, copia
+[.env.example](.env.example) a `.env` en la raíz del repositorio y edita la copia.
+El backend la carga al arrancar y al migrar.
 
 | Variable | Por defecto | Para qué sirve |
 |---|---|---|
@@ -66,18 +68,12 @@ terminal (no se carga ningún archivo `.env`).
 | `DERMAPREV_CONFIDENCE_MIN` | `0.70` | Confianza mínima para el nivel bajo |
 | `DERMAPREV_UNCERTAINTY_MAX` | sin definir | Incertidumbre máxima para el nivel bajo, si el modelo la entrega |
 
-Usa `export` para que valgan en la migración y en el servidor:
-
-```bash
-export DERMAPREV_CONFIDENCE_MIN=0.80
-```
-
 ## Cambiar de clasificador
 
 1. Escribe una clase que cumpla el
    [contrato del modelo](backend/README.md#contrato-del-modelo).
-2. Apunta `DERMAPREV_MODEL` a ella, por ejemplo
-   `export DERMAPREV_MODEL=app.analysis.mi_modelo:MiClasificador`.
+2. Apunta `DERMAPREV_MODEL` a ella en `.env`, por ejemplo
+   `DERMAPREV_MODEL=app.analysis.mi_modelo:MiClasificador`.
 3. Reinicia el backend. Si el valor no sirve, el arranque falla y el error nombra
    la variable.
 
@@ -123,6 +119,6 @@ reposo y respaldos.
 | Síntoma | Qué revisar |
 |---|---|
 | El frontend no arranca porque el puerto 8080 está en uso | Cierra el otro proceso; el puerto es fijo |
-| El backend no arranca y nombra `DERMAPREV_MODEL` | `unset DERMAPREV_MODEL` para volver al clasificador de prueba |
+| El backend no arranca y nombra `DERMAPREV_MODEL` | Comenta la línea en `.env` y ejecuta `unset DERMAPREV_MODEL` para volver al clasificador de prueba |
 | La web muestra "Algo salió mal. Inténtalo de nuevo." | Que el backend siga en marcha en el puerto 8000 |
 | "Demasiados intentos" al iniciar sesión | Espera 15 minutos o usa otra cuenta |

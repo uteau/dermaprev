@@ -27,6 +27,12 @@ def alembic_config(settings: Settings) -> Config:
     return cfg
 
 
+@pytest.fixture(autouse=True)
+def no_local_env_file(tmp_path, monkeypatch):
+    """Las pruebas no dependen del .env de cada equipo."""
+    monkeypatch.setattr("app.config.ENV_FILE", tmp_path / "sin.env")
+
+
 @pytest.fixture
 def settings(tmp_path):
     return Settings(database_url=f"sqlite:///{tmp_path / 'test.db'}",
