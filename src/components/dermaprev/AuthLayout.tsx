@@ -31,7 +31,7 @@ export function AuthLayout({
         </div>
         <div className="absolute bottom-10 left-10 right-10 hidden max-w-md md:block">
           <p className="font-display text-5xl leading-[1.05] text-overlay-foreground lg:text-6xl">
-            Una foto. Unas preguntas. Más tranquilidad.
+            Una foto. Una orientación. Más tranquilidad.
           </p>
           <p className="mt-4 flex items-center gap-2 text-sm text-overlay-foreground/80">
             <ShieldCheck className="size-4" />
