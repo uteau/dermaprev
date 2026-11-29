@@ -1,87 +1,77 @@
-import { useState } from "react";
-import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { ChatHeader, ChatThread, Composer } from "@/components/dermaprev/ChatThread";
-import { getChat, QUESTIONS, type Chat, type Message } from "@/lib/dermaprev-data";
-import { nowTime } from "@/lib/time";
+import { useQuery } from "@tanstack/react-query";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { Button } from "@/components/ui/button";
+import { ChatBody, ChatHeader } from "@/components/dermaprev/ChatThread";
+import { AnalysisView } from "@/components/dermaprev/ResultCard";
+import { api, ApiError } from "@/lib/api";
+import { formatDate } from "@/lib/time";
 
 export const Route = createFileRoute("/chats/$chatId")({
-  loader: ({ params }) => {
-    const chat = getChat(params.chatId);
-    if (!chat) throw notFound();
-    return { chat };
-  },
-  head: ({ loaderData }) => ({
+  head: () => ({
     meta: [
-      { title: `${loaderData?.chat.title ?? "Consulta"} · DermaPrev` },
-      { name: "description", content: "Historial completo de la consulta y resultado del análisis." },
-      { property: "og:title", content: `${loaderData?.chat.title ?? "Consulta"} · DermaPrev` },
-      { property: "og:description", content: "Historial de la consulta de piel en DermaPrev." },
+      { title: "Análisis · DermaPrev" },
+      { name: "description", content: "Resultado guardado de un análisis de piel." },
+      { property: "og:title", content: "Análisis · DermaPrev" },
       { property: "og:type", content: "article" },
-      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
-  notFoundComponent: () => (
-    <div className="flex h-full flex-col items-center justify-center gap-3 p-8 text-center">
-      <p className="font-display text-3xl">Consulta no encontrada</p>
-      <Link to="/chats" className="text-sm font-semibold text-primary hover:underline">
-        Volver a mis consultas
-      </Link>
-    </div>
-  ),
-  component: ChatPage,
+  component: AnalysisPage,
 });
 
-function ChatPage() {
-  const { chat } = Route.useLoaderData();
-  return <ExistingChat key={chat.id} chat={chat} />;
-}
+function AnalysisPage() {
+  const { chatId } = Route.useParams();
+  const query = useQuery({
+    queryKey: ["analyses", chatId],
+    queryFn: () => api.getAnalysis(chatId),
+    retry: (count, e) => !(e instanceof ApiError && e.status < 500) && count < 2,
+  });
 
-function ExistingChat({ chat }: { chat: Chat }) {
-  const [messages, setMessages] = useState<Message[]>(chat.messages);
-  const [typing, setTyping] = useState(false);
+  if (query.isPending) {
+    return (
+      <>
+        <ChatHeader title="Análisis" subtitle="Cargando…" />
+        <ChatBody>
+          <p className="text-center text-sm text-muted-foreground">Cargando el análisis…</p>
+        </ChatBody>
+      </>
+    );
+  }
 
-  const reply = (text: string) => {
-    setTyping(true);
-    setTimeout(() => {
-      setTyping(false);
-      setMessages((m) => [
-        ...m,
-        { id: crypto.randomUUID(), role: "assistant", kind: "text", text, time: nowTime() },
-      ]);
-    }, 1300);
-  };
+  if (query.isError) {
+    const status = query.error instanceof ApiError ? query.error.status : 0;
+    return (
+      <div className="flex h-full flex-col items-center justify-center gap-3 p-8 text-center">
+        <p className="font-display text-3xl">
+          {status === 404
+            ? "Análisis no encontrado"
+            : status === 401
+              ? "Tu sesión caducó. Inicia sesión de nuevo."
+              : query.error.message}
+        </p>
+        {status === 401 ? (
+          <Link to="/" className="text-sm font-semibold text-primary hover:underline">
+            Iniciar sesión
+          </Link>
+        ) : status === 404 ? (
+          <Link to="/chats" className="text-sm font-semibold text-primary hover:underline">
+            Volver a mis análisis
+          </Link>
+        ) : (
+          <Button variant="outline" onClick={() => query.refetch()}>
+            Reintentar
+          </Button>
+        )}
+      </div>
+    );
+  }
 
+  const a = query.data;
   return (
     <>
-      <ChatHeader
-        title={chat.title}
-        subtitle={`${chat.bodyPart} · ${chat.dateLabel}`}
-        image={chat.image}
-        risk={chat.risk}
-      />
-      <ChatThread messages={messages} typing={typing} totalQuestions={QUESTIONS.length}>
-        <p className="text-center text-xs font-medium text-muted-foreground">{chat.dateLabel}</p>
-      </ChatThread>
-      <Composer
-        onSend={(text) => {
-          setMessages((m) => [
-            ...m,
-            { id: crypto.randomUUID(), role: "user", kind: "text", text, time: nowTime() },
-          ]);
-          reply(
-            "Gracias por contarme. Lo agregué al historial de esta lesión. Si notas cambios, sube una nueva foto para compararla con la anterior.",
-          );
-        }}
-        onPhoto={(url) => {
-          setMessages((m) => [
-            ...m,
-            { id: crypto.randomUUID(), role: "user", kind: "photo", image: url, time: nowTime() },
-          ]);
-          reply(
-            "Recibí la nueva foto. La comparé con la anterior y no veo cambios relevantes de tamaño ni color. Seguiremos con el control programado.",
-          );
-        }}
-      />
+      <ChatHeader title={a.top.name} subtitle={formatDate(a.createdAt)} />
+      <ChatBody>
+        <AnalysisView key={a.id} analysis={a} />
+      </ChatBody>
     </>
   );
 }

@@ -17,7 +17,7 @@ function ChatsLayout() {
   const isIndex = pathname.replace(/\/$/, "") === "/chats";
 
   return (
-    <div className="flex h-dvh overflow-hidden bg-background">
+    <div className="flex h-[calc(100dvh-var(--notice-h))] overflow-hidden bg-background">
       {/* Lista: pantalla completa en móvil (solo en /chats), barra lateral en web */}
       <aside
         className={cn(

@@ -80,10 +80,12 @@
   --animate-typing: typing 1.2s infinite ease-in-out;
   --animate-scan: scan 2.4s infinite ease-in-out;
   --animate-pulse-ring: pulse-ring 2.4s infinite ease-out;
+  --animate-progress: progress 20s cubic-bezier(0.1, 0.6, 0.3, 1) forwards;
 }
 
 :root {
   --radius: 0.875rem;
+  --notice-h: 1.75rem;
 
   --background: oklch(0.982 0.008 80);
   --foreground: oklch(0.24 0.03 210);
@@ -205,5 +207,15 @@
   100% {
     transform: scale(1.35);
     opacity: 0;
+  }
+}
+
+/* Avance estimado mientras se analiza la foto: llega al 90 % en 20 s. */
+@keyframes progress {
+  from {
+    width: 5%;
+  }
+  to {
+    width: 90%;
   }
 }

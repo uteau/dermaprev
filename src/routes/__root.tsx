@@ -122,6 +122,10 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
+      {/* Aviso fijo del reporte. Su alto es --notice-h, que /chats descuenta de h-dvh. */}
+      <p className="flex h-(--notice-h) items-center justify-center bg-foreground px-3 text-center text-xs font-medium text-background">
+        Demo académica. No es un diagnóstico médico.
+      </p>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <Outlet />
       <Toaster />
