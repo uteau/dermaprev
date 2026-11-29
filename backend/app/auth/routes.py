@@ -1,4 +1,5 @@
 import re
+from datetime import date
 from typing import Annotated
 
 from fastapi import APIRouter, Cookie, Depends, HTTPException, Response, status
@@ -86,6 +87,34 @@ class RegisterIn(BaseModel):
         if self.password != self.password_confirm:
             raise user_error("Las contraseñas no coinciden.")
         return self
+
+
+def is_adult(birth: date, today: date) -> bool:
+    """Mayoría de edad por fecha de calendario: cumple 18 el día de su cumpleaños."""
+    years = today.year - birth.year - ((today.month, today.day) < (birth.month, birth.day))
+    return years >= 18
+
+
+class ProfilePatch(BaseModel):
+    model_config = ConfigDict(populate_by_name=True)
+
+    name: str | None = None
+    birth_date: date | None = Field(default=None, alias="birthDate")
+
+    @field_validator("name")
+    @classmethod
+    def _name(cls, v: str | None) -> str:
+        v = (v or "").strip()
+        if not v:
+            raise user_error("Escribe tu nombre.")
+        return v
+
+    @field_validator("birth_date")
+    @classmethod
+    def _birth_date(cls, v: date | None) -> date | None:
+        if v is not None and not is_adult(v, now().date()):
+            raise user_error("Debes ser mayor de 18 años.")
+        return v
 
 
 class LoginIn(BaseModel):
@@ -186,3 +215,22 @@ def logout(
 @router.get("/profile")
 def get_profile(user: CurrentUser) -> dict:
     return user_out(user)
+
+
+@router.patch("/profile")
+def update_profile(body: ProfilePatch, user: CurrentUser, db: DbSession) -> dict:
+    # Solo se cambian los campos enviados; el correo no se puede editar.
+    if "name" in body.model_fields_set:
+        user.name = body.name
+    if "birth_date" in body.model_fields_set:
+        user.birth_date = body.birth_date
+    db.commit()
+    return user_out(user)
+
+
+@router.delete("/profile", status_code=status.HTTP_204_NO_CONTENT)
+def delete_profile(response: Response, user: CurrentUser, db: DbSession) -> None:
+    # Las sesiones (y los análisis, desde la tarea 5) se borran por ON DELETE CASCADE.
+    db.delete(user)
+    db.commit()
+    response.delete_cookie(SESSION_COOKIE, httponly=True, samesite="lax", path="/")

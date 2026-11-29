@@ -38,3 +38,9 @@ def client(settings):
     Base.metadata.create_all(app.state.engine)
     with TestClient(app) as c:
         yield c
+
+
+@pytest.fixture
+def logged_client(client):
+    assert register(client).status_code == 201
+    return client
