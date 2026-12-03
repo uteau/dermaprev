@@ -67,6 +67,22 @@ def classify(classifier: Classifier, image) -> Prediction:
         raise ModelError(f"El clasificador {classifier.name!r} superó {INFERENCE_TIMEOUT} s.") from None
 
 
+def _high_risk_flags(classifier: Classifier, prediction: Prediction) -> dict[str, bool] | None:
+    """Ask the classifier for tuned-threshold risk flags, if it offers them.
+
+    DemoClassifier has no calibrated thresholds, so the demo path keeps the
+    pure Tabla 7 behaviour. TimmClassifier returns flags from thresholds.json.
+    """
+    provider = getattr(classifier, "high_risk_flags", None)
+    if not callable(provider):
+        return None
+    try:
+        return provider(prediction.probabilities)
+    except Exception:  # a flag failure must not break the analysis
+        log.exception("Falló high_risk_flags; se usa la regla por argmax")
+        return None
+
+
 def own_analysis(db: DbSession, user: CurrentUser, analysis_id: str) -> AnalysisRow:
     a = db.get(AnalysisRow, analysis_id)
     if a is None or a.user_id != user.id:
@@ -96,7 +112,12 @@ def create_analysis(
         log.exception("Falló el clasificador")
         raise HTTPException(status.HTTP_503_SERVICE_UNAVAILABLE, MODEL_FAILED) from None
 
-    level, top, confidence = assign_level(prediction, settings.confidence_min, settings.uncertainty_max)
+    level, top, confidence = assign_level(
+        prediction,
+        settings.confidence_min,
+        settings.uncertainty_max,
+        high_risk_flags=_high_risk_flags(classifier, prediction),
+    )
     text, source = recommend(level)
     row = AnalysisRow(
         user_id=user.id, created_at=now(), level=level, top_label=top, confidence=confidence,

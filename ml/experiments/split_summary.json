@@ -1,0 +1,87 @@
+{
+  "seed": 42,
+  "val_size": 0.15,
+  "test_size": 0.15,
+  "class_order": [
+    "nv",
+    "mel",
+    "bkl",
+    "bcc",
+    "akiec",
+    "vasc",
+    "df"
+  ],
+  "leakage_check": {
+    "train_val": 0,
+    "train_test": 0,
+    "val_test": 0
+  },
+  "counts": {
+    "test": {
+      "nv": 1016,
+      "mel": 186,
+      "bkl": 172,
+      "bcc": 66,
+      "akiec": 48,
+      "vasc": 29,
+      "df": 10
+    },
+    "train": {
+      "nv": 4662,
+      "mel": 771,
+      "bkl": 770,
+      "bcc": 349,
+      "akiec": 222,
+      "vasc": 93,
+      "df": 92
+    },
+    "val": {
+      "nv": 1027,
+      "mel": 156,
+      "bkl": 157,
+      "bcc": 99,
+      "akiec": 57,
+      "vasc": 20,
+      "df": 13
+    }
+  },
+  "pct": {
+    "test": {
+      "nv": 67.0,
+      "mel": 12.0,
+      "bkl": 11.0,
+      "bcc": 4.0,
+      "akiec": 3.0,
+      "vasc": 2.0,
+      "df": 1.0
+    },
+    "train": {
+      "nv": 67.0,
+      "mel": 11.0,
+      "bkl": 11.0,
+      "bcc": 5.0,
+      "akiec": 3.0,
+      "vasc": 1.0,
+      "df": 1.0
+    },
+    "val": {
+      "nv": 67.0,
+      "mel": 10.0,
+      "bkl": 10.0,
+      "bcc": 6.0,
+      "akiec": 4.0,
+      "vasc": 1.0,
+      "df": 1.0
+    }
+  },
+  "totals": {
+    "test": 1527,
+    "train": 6959,
+    "val": 1529
+  },
+  "lesions": {
+    "test": 1121,
+    "train": 5228,
+    "val": 1121
+  }
+}

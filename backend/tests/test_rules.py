@@ -40,6 +40,30 @@ def test_uncertainty_threshold_demotes_bajo():
     assert assign_level(P(nv=0.9, mel=0.1), 0.70, 0.2)[0] == "bajo"
 
 
+# Tuned clinical thresholds (Phase 4): a flagged high-risk class escalates to alto
+# even if it is not the argmax, which is the screening-sensitivity rule.
+
+def test_flag_escalates_to_alto_when_not_top():
+    pred = P(nv=0.45, mel=0.20, bkl=0.20, bcc=0.15)
+    level, top, conf = assign_level(pred, 0.70, None, high_risk_flags={"mel": True})
+    assert (level, top) == ("alto", "mel")
+    assert conf == 0.20
+
+
+def test_flag_picks_highest_probability_of_flagged():
+    pred = P(nv=0.40, mel=0.18, bcc=0.15, akiec=0.12, bkl=0.15)
+    level, top, _ = assign_level(pred, 0.70, None,
+                                 high_risk_flags={"mel": True, "bcc": True, "akiec": True})
+    assert (level, top) == ("alto", "mel")
+
+
+def test_no_flags_keeps_table_7_behaviour():
+    pred = P(nv=0.70, mel=0.30)
+    level, top, _ = assign_level(pred, 0.70, None,
+                                 high_risk_flags={"mel": False, "bcc": False, "akiec": False})
+    assert (level, top) == ("bajo", "nv")
+
+
 DISCLAIMER = "Esta orientación no es un diagnóstico médico y no reemplaza la evaluación de un profesional de la salud."
 
 

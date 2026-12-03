@@ -55,9 +55,14 @@ probabilidad; en un empate gana una de riesgo alto.
 
 | Nivel | Condición, en este orden |
 |---|---|
-| Alto | La categoría principal es `mel`, `bcc` o `akiec` |
+| Alto | Alguna clase de riesgo (`mel`, `bcc`, `akiec`) cruza su umbral clínico calibrado (si el clasificador expone `high_risk_flags`), o la categoría principal es de riesgo alto |
 | Bajo | Confianza ≥ `DERMAPREV_CONFIDENCE_MIN` y, si hay incertidumbre y umbral, incertidumbre ≤ `DERMAPREV_UNCERTAINTY_MAX` |
 | Medio | Todo lo demás |
+
+El primer criterio es la regla de **sensibilidad alta** para screening: un modelo
+con umbrales ajustados (`TeamClassifier`) marca "alto" aunque la clase de riesgo no
+sea la de mayor probabilidad. Sin `high_risk_flags` (por ejemplo el clasificador de
+prueba), el comportamiento es el de la Tabla 7.
 
 ## Contrato del modelo
 
@@ -116,6 +121,29 @@ print(run_classifier(load_classifier(modelo), foto))
 ```
 
 Las librerías que necesite el modelo se añaden con `uv add`.
+
+## Modelo del equipo
+
+`app/analysis/team.py` (`TeamClassifier`, `kind = "team"`) expone el clasificador
+EfficientNet-B0 entrenado sobre HAM10000. Delega la inferencia en
+`app/analysis/timm_classifier.py`, que aplica el mismo preprocesado que el
+entrenamiento, MC-Dropout para la incertidumbre y los umbrales clínicos de
+`thresholds.json` vía `high_risk_flags`.
+
+- Requiere `torch` y `timm` en el entorno del backend, y el checkpoint
+  `ml/experiments/exp_ce_sampler/best.pt`.
+- Datos, métricas (sensibilidad por clase de riesgo), umbrales y limitaciones en
+  [MODEL_CARD.md](MODEL_CARD.md).
+- Las pruebas de `tests/test_team_model.py` se saltan si faltan `torch`/`timm` o el
+  checkpoint; con el grupo `ml` instalado se ejecutan y comparan tres imágenes con
+  sus salidas de referencia.
+
+```bash
+DERMAPREV_MODEL=app.analysis.team:TeamClassifier uv run --group ml uvicorn app.main:create_app --factory --port 8000
+```
+
+Este clasificador **no se versiona con los pesos**: si `best.pt` no existe, el
+arranque falla con un `ModelError` que nombra la variable.
 
 ## Base de datos y pruebas
 

@@ -1,0 +1,148 @@
+{
+  "run": "exp_b0_320_oversample",
+  "split": "test",
+  "decision_rule": "tuned_thresholds (fitted on val)",
+  "thresholds": {
+    "mel": {
+      "threshold": 0.2438,
+      "target_recall": 0.8,
+      "achievable": true,
+      "val_recall": 0.8011,
+      "val_precision": 0.3417,
+      "val_support": 186
+    },
+    "bcc": {
+      "threshold": 0.2963,
+      "target_recall": 0.7,
+      "achievable": true,
+      "val_recall": 0.7024,
+      "val_precision": 0.602,
+      "val_support": 84
+    },
+    "akiec": {
+      "threshold": 0.3075,
+      "target_recall": 0.65,
+      "achievable": true,
+      "val_recall": 0.6567,
+      "val_precision": 0.55,
+      "val_support": 67
+    }
+  },
+  "balanced_accuracy": 0.628,
+  "f1_macro": 0.5895,
+  "recall_high_risk": {
+    "mel": 0.7877,
+    "bcc": 0.7213,
+    "akiec": 0.3333
+  },
+  "recall_high_risk_macro": 0.6141,
+  "per_class": {
+    "nv": {
+      "support": 978,
+      "precision": 0.9545,
+      "recall": 0.772,
+      "f1": 0.8536
+    },
+    "mel": {
+      "support": 179,
+      "precision": 0.3525,
+      "recall": 0.7877,
+      "f1": 0.487
+    },
+    "bkl": {
+      "support": 166,
+      "precision": 0.7864,
+      "recall": 0.488,
+      "f1": 0.6022
+    },
+    "bcc": {
+      "support": 61,
+      "precision": 0.5946,
+      "recall": 0.7213,
+      "f1": 0.6519
+    },
+    "akiec": {
+      "support": 39,
+      "precision": 0.26,
+      "recall": 0.3333,
+      "f1": 0.2921
+    },
+    "vasc": {
+      "support": 32,
+      "precision": 0.8182,
+      "recall": 0.8438,
+      "f1": 0.8308
+    },
+    "df": {
+      "support": 20,
+      "precision": 0.375,
+      "recall": 0.45,
+      "f1": 0.4091
+    }
+  },
+  "confusion_matrix": [
+    [
+      755,
+      185,
+      5,
+      13,
+      10,
+      2,
+      8
+    ],
+    [
+      19,
+      141,
+      8,
+      7,
+      1,
+      2,
+      1
+    ],
+    [
+      10,
+      51,
+      81,
+      3,
+      17,
+      1,
+      3
+    ],
+    [
+      2,
+      4,
+      2,
+      44,
+      7,
+      1,
+      1
+    ],
+    [
+      2,
+      16,
+      7,
+      1,
+      13,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      3,
+      0,
+      27,
+      2
+    ],
+    [
+      3,
+      3,
+      0,
+      3,
+      2,
+      0,
+      9
+    ]
+  ]
+}

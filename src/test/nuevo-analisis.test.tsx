@@ -148,6 +148,18 @@ it.each([
   expect(await screen.findByText(text)).toBeInTheDocument();
 });
 
+it("marca del modelo del equipo incluye el nombre", async () => {
+  create().mockResolvedValue({
+    ...analysis("bajo", "team"),
+    model: { name: "ham10000-efficientnet-b0-v1", kind: "team" },
+  });
+  setup();
+  fireEvent.click(await choosePhoto());
+  expect(
+    await screen.findByText("Modelo DermaPrev ham10000-efficientnet-b0-v1"),
+  ).toBeInTheDocument();
+});
+
 it("503 muestra Reintentar y dos clics hacen una sola llamada más", async () => {
   create()
     .mockRejectedValueOnce(new ApiError(503, "No pudimos analizar la foto. Inténtalo de nuevo."))

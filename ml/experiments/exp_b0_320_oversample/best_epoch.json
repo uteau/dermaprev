@@ -1,0 +1,5 @@
+{
+  "best_epoch": 19,
+  "selected_on": "balanced_accuracy",
+  "score": 0.8077
+}

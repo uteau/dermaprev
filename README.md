@@ -68,6 +68,20 @@ El backend la carga al arrancar y al migrar.
 | `DERMAPREV_CONFIDENCE_MIN` | `0.70` | Confianza mínima para el nivel bajo |
 | `DERMAPREV_UNCERTAINTY_MAX` | sin definir | Incertidumbre máxima para el nivel bajo, si el modelo la entrega |
 
+El clasificador entrenado (`app.analysis.timm_classifier:TimmClassifier`, `kind = "team"`) usa además:
+
+| Variable | Por defecto | Para qué sirve |
+|---|---|---|
+| `DERMAPREV_WEIGHTS` | `ml/experiments/exp_ce_sampler/best.pt` | Checkpoint `.pt` del modelo |
+| `DERMAPREV_THRESHOLDS` | junto a los pesos | `thresholds.json` con los umbrales clínicos ajustados en validación |
+| `DERMAPREV_DEVICE` | `cpu` | `cpu` o `cuda` para la inferencia |
+| `DERMAPREV_MC_PASSES` | `20` | Pasadas de MC-Dropout para estimar la incertidumbre (`0` la desactiva) |
+
+Este clasificador requiere `torch` y `timm` en el entorno del backend. Si faltan o
+no encuentra los pesos, el arranque falla con un `ModelError` que nombra la variable.
+Los umbrales calibrados hacen que una clase de riesgo escale a nivel **alto** aunque
+no sea la de mayor probabilidad (regla de sensibilidad alta del screening).
+
 ## Cambiar de clasificador
 
 1. Escribe una clase que cumpla el

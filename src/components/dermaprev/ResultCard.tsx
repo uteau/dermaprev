@@ -9,9 +9,14 @@ import { LEVEL_ICON, RiskBadge, riskBar, riskSoft, riskText } from "./RiskBadge"
 const pct = (n: number) => `${Math.round(n * 100)} %`;
 
 export function modelMark(model: Analysis["model"]): string {
-  if (model.kind === "demo") return "Clasificador de prueba: resultado simulado";
-  if (model.kind === "provisional") return "Modelo público provisional, no entrenado por el equipo";
-  return `Modelo DermaPrev ${model.name}`;
+  switch (model.kind) {
+    case "demo":
+      return "Clasificador de prueba: resultado simulado";
+    case "provisional":
+      return "Modelo público provisional, no entrenado por el equipo";
+    case "team":
+      return `Modelo DermaPrev ${model.name}`;
+  }
 }
 
 export function ResultCard({ analysis }: { analysis: Analysis }) {

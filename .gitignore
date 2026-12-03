@@ -38,3 +38,20 @@ backend/weights/
 .venv
 __pycache__
 .pytest_cache
+
+# ML: datasets, caches, venv and checkpoints stay local (size / licence).
+# Code (*.py), configs and metric JSON stay tracked for auditability.
+ml/.venv/
+ml/data/
+ml/**/__pycache__/
+ml/experiments/**/*.pt
+ml/experiments/**/*.png
+ml/experiments/**/*.out
+ml/experiments/**/*.err
+ml/experiments/*.out
+ml/experiments/*.err
+
+# Local run logs (backend started on the dev machine)
+backend_*.out
+backend_*.err
+

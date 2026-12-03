@@ -1,0 +1,38 @@
+[
+  {
+    "model": "efficientnet_b0",
+    "img_size": 224,
+    "batch": 32,
+    "step_ms": 113.4,
+    "img_per_s": 282.2,
+    "epoch_min_train_7150": 0.42,
+    "vram_peak_mb": 3660
+  },
+  {
+    "model": "efficientnet_b0",
+    "img_size": 224,
+    "batch": 64,
+    "step_ms": 755.6,
+    "img_per_s": 84.7,
+    "epoch_min_train_7150": 1.41,
+    "vram_peak_mb": 5496
+  },
+  {
+    "model": "efficientnet_b0",
+    "img_size": 384,
+    "batch": 32,
+    "step_ms": 5926.6,
+    "img_per_s": 5.4,
+    "epoch_min_train_7150": 22.07,
+    "vram_peak_mb": 8045
+  },
+  {
+    "model": "resnet50",
+    "img_size": 224,
+    "batch": 32,
+    "step_ms": 201.1,
+    "img_per_s": 159.1,
+    "epoch_min_train_7150": 0.75,
+    "vram_peak_mb": 4985
+  }
+]

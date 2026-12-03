@@ -19,6 +19,13 @@ dev = [
     "pytest>=9.2.0",
     "pytest-freezer>=0.4.9",
 ]
+# Optional heavy stack for the real classifier (app.analysis.team).
+# Install with: uv run --group ml ...
+ml = [
+    "timm>=1.0.31",
+    "torch>=2.6",
+    "numpy>=2.0",
+]
 
 [tool.pytest.ini_options]
 pythonpath = ["."]

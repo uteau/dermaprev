@@ -1,0 +1,22 @@
+{
+  "total_files": 10015,
+  "unreadable": 0,
+  "width": {
+    "min": 600,
+    "max": 600,
+    "median": 600.0
+  },
+  "height": {
+    "min": 450,
+    "max": 450,
+    "median": 450.0
+  },
+  "top_sizes": {
+    "600x450": 10015
+  },
+  "image_modes": {
+    "RGB": 10015
+  },
+  "exact_perceptual_duplicates": 94,
+  "below_512_on_either_side": 10015
+}

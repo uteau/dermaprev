@@ -1,0 +1,2 @@
+epoch,train_loss,val_loss,val_balanced_accuracy,val_recall_high_risk_macro,val_f1_macro,lr,elapsed_s
+1,0.2921,,0.6549,0.5513,0.4574,0.0,257.7

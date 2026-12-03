@@ -1,0 +1,75 @@
+{
+  "total_images": 10015,
+  "total_lesions": 7470,
+  "class_counts": {
+    "nv": 6705,
+    "mel": 1113,
+    "bkl": 1099,
+    "bcc": 514,
+    "akiec": 327,
+    "vasc": 142,
+    "df": 115
+  },
+  "class_pct": {
+    "nv": 66.95,
+    "mel": 11.11,
+    "bkl": 10.97,
+    "bcc": 5.13,
+    "akiec": 3.27,
+    "vasc": 1.42,
+    "df": 1.15
+  },
+  "lesions_per_class": {
+    "akiec": 228,
+    "bcc": 327,
+    "bkl": 727,
+    "df": 73,
+    "mel": 614,
+    "nv": 5403,
+    "vasc": 98
+  },
+  "images_per_lesion": {
+    "mean": 1.34,
+    "max": 6,
+    "singletons": 5514
+  },
+  "images_sharing_a_lesion_id": {
+    "akiec": 176,
+    "bcc": 339,
+    "bkl": 659,
+    "df": 76,
+    "mel": 883,
+    "nv": 2290,
+    "vasc": 78
+  },
+  "high_risk_images": 1954,
+  "high_risk_pct": 19.51,
+  "low_risk_images": 8061,
+  "low_risk_pct": 80.49,
+  "imbalance_ratio_majority_minority": 58.3,
+  "age_missing_pct": 0.57,
+  "sex_counts": {
+    "male": 5406,
+    "female": 4552,
+    "unknown": 57
+  },
+  "dx_type_counts": {
+    "histo": 5340,
+    "follow_up": 3704,
+    "consensus": 902,
+    "confocal": 69
+  },
+  "dataset_counts": {
+    "vidir_molemax": 3954,
+    "vidir_modern": 3363,
+    "rosendahl": 2259,
+    "vienna_dias": 439
+  },
+  "top_localizations": {
+    "back": 2192,
+    "lower extremity": 2077,
+    "trunk": 1404,
+    "upper extremity": 1118,
+    "abdomen": 1022
+  }
+}

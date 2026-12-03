@@ -1,0 +1,145 @@
+{
+  "seed": 42,
+  "class_order": [
+    "nv",
+    "mel",
+    "bkl",
+    "bcc",
+    "akiec",
+    "vasc",
+    "df"
+  ],
+  "leakage_check": {
+    "train_val": 0,
+    "train_test": 0,
+    "val_test": 0
+  },
+  "dedupe": {
+    "duplicate_groups": 41,
+    "images_dropped": 53,
+    "group_sizes": [
+      6,
+      4,
+      4,
+      4,
+      3,
+      3,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "sample_group": [
+      "ISIC_0029498",
+      "ISIC_0031660"
+    ],
+    "images_before": 10015,
+    "images_after": 9962,
+    "dropped_by_class": {
+      "nv": 45,
+      "mel": 4,
+      "bkl": 2,
+      "vasc": 1,
+      "df": 1
+    }
+  },
+  "counts": {
+    "test": {
+      "nv": 978,
+      "mel": 179,
+      "bkl": 166,
+      "bcc": 61,
+      "akiec": 39,
+      "vasc": 32,
+      "df": 20
+    },
+    "train": {
+      "nv": 4671,
+      "mel": 744,
+      "bkl": 778,
+      "bcc": 369,
+      "akiec": 221,
+      "vasc": 83,
+      "df": 86
+    },
+    "val": {
+      "nv": 1011,
+      "mel": 186,
+      "bkl": 153,
+      "bcc": 84,
+      "akiec": 67,
+      "vasc": 26,
+      "df": 8
+    }
+  },
+  "pct": {
+    "test": {
+      "nv": 66.0,
+      "mel": 12.0,
+      "bkl": 11.0,
+      "bcc": 4.0,
+      "akiec": 3.0,
+      "vasc": 2.0,
+      "df": 1.0
+    },
+    "train": {
+      "nv": 67.0,
+      "mel": 11.0,
+      "bkl": 11.0,
+      "bcc": 5.0,
+      "akiec": 3.0,
+      "vasc": 1.0,
+      "df": 1.0
+    },
+    "val": {
+      "nv": 66.0,
+      "mel": 12.0,
+      "bkl": 10.0,
+      "bcc": 5.0,
+      "akiec": 4.0,
+      "vasc": 2.0,
+      "df": 1.0
+    }
+  },
+  "totals": {
+    "test": 1475,
+    "train": 6952,
+    "val": 1535
+  },
+  "lesions": {
+    "test": 1120,
+    "train": 5225,
+    "val": 1120
+  }
+}

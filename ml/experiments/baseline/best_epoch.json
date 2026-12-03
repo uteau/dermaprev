@@ -1,0 +1,5 @@
+{
+  "best_epoch": 4,
+  "selected_on": "val_recall_high_risk_macro",
+  "score": 0.7144
+}

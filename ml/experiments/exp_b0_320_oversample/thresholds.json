@@ -1,0 +1,35 @@
+{
+  "run": "exp_b0_320_oversample",
+  "fitted_on": "val",
+  "targets": {
+    "mel": 0.8,
+    "bcc": 0.7,
+    "akiec": 0.65
+  },
+  "thresholds": {
+    "mel": {
+      "threshold": 0.2438,
+      "target_recall": 0.8,
+      "achievable": true,
+      "val_recall": 0.8011,
+      "val_precision": 0.3417,
+      "val_support": 186
+    },
+    "bcc": {
+      "threshold": 0.2963,
+      "target_recall": 0.7,
+      "achievable": true,
+      "val_recall": 0.7024,
+      "val_precision": 0.602,
+      "val_support": 84
+    },
+    "akiec": {
+      "threshold": 0.3075,
+      "target_recall": 0.65,
+      "achievable": true,
+      "val_recall": 0.6567,
+      "val_precision": 0.55,
+      "val_support": 67
+    }
+  }
+}
